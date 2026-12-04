@@ -91,10 +91,24 @@ QSlider::handle:hover, QPushButton[accent="1"]:hover {
   background-color: rgb(99, 199, 255);
 }
 
+QPushButton[accent="2"] {
+  background-color: rgb(237, 87, 87);
+}
+
+QPushButton[accent="2"]:hover {
+  background-color: rgb(255, 130, 130);
+}
+
 QPushButton[accent="1"]:pressed,
 QPushButton[accent="1"]:checked {
   background-color: rgb(234, 245, 255);
   color: rgb(84, 165, 211);
+}
+
+QPushButton[accent="2"]:pressed,
+QPushButton[accent="2"]:checked {
+  background-color: rgb(255, 211, 211);
+  color: rgb(237, 87, 87);
 }
 
 QCheckBox, QRadioButton {

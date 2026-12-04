@@ -77,21 +77,31 @@ class PreviewWidget(QMainWindow):
 
         # Push Buttons
         group1 = QGroupBox("Push Buttons")
-        layout1 = QHBoxLayout(group1)
-        layout1.addWidget(QPushButton("Normal Button"))
-        btn_accent = QPushButton("Accent 1 Button")
-        btn_accent.setProperty("accent", "1")
-        layout1.addWidget(btn_accent)
+        layout1 = QGridLayout(group1)
+
+        layout1.addWidget(QPushButton("Normal Button"), 0, 0)
+
+        btn_accent1 = QPushButton("Accent 1 Button")
+        btn_accent1.setProperty("accent", "1")
+        layout1.addWidget(btn_accent1, 0, 1)
+
+        btn_accent2 = QPushButton("Accent 2 Button")
+        btn_accent2.setProperty("accent", "2")
+        layout1.addWidget(btn_accent2, 0, 2)
+
         btn_icon = QPushButton("Icon Button")
         btn_icon.setIcon(icons.check())
-        layout1.addWidget(btn_icon)
+        layout1.addWidget(btn_icon, 1 , 0)
+
         btn_checkable = QPushButton("Checkable")
         btn_checkable.setCheckable(True)
         btn_checkable.setChecked(True)
-        layout1.addWidget(btn_checkable)
+        layout1.addWidget(btn_checkable, 1, 1)
+
         btn_flat = QPushButton("Flat Button")
         btn_flat.setFlat(True)
-        layout1.addWidget(btn_flat)
+        layout1.addWidget(btn_flat, 1, 2)
+
         layout.addWidget(group1)
 
         # Radio Buttons

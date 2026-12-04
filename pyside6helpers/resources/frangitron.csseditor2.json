@@ -92,10 +92,24 @@
       "  background-color: {{ accent1_hover }};",
       "}",
       "",
+      "QPushButton[accent=\"2\"] {",
+      "  background-color: {{ accent2 }};",
+      "}",
+      "",
+      "QPushButton[accent=\"2\"]:hover {",
+      "  background-color: {{ accent2_hover }};",
+      "}",
+      "",
       "QPushButton[accent=\"1\"]:pressed,",
       "QPushButton[accent=\"1\"]:checked {",
       "  background-color: {{ accent1_pressed }};",
       "  color: {{ accent1 }};",
+      "}",
+      "",
+      "QPushButton[accent=\"2\"]:pressed,",
+      "QPushButton[accent=\"2\"]:checked {",
+      "  background-color: {{ accent2_pressed }};",
+      "  color: {{ accent2 }};",
       "}",
       "",
       "QCheckBox, QRadioButton {",
@@ -566,6 +580,21 @@
     {
       "name": "focus_border",
       "desktop_value": "[255, 255, 255, 160]",
+      "touch_value": ""
+    },
+    {
+      "name": "accent2",
+      "desktop_value": "[237, 87, 87]",
+      "touch_value": ""
+    },
+    {
+      "name": "accent2_pressed",
+      "desktop_value": "[255, 211, 211]",
+      "touch_value": ""
+    },
+    {
+      "name": "accent2_hover",
+      "desktop_value": "[255, 130, 130]",
       "touch_value": ""
     }
   ],
