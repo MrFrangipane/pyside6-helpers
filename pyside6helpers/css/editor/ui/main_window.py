@@ -146,10 +146,9 @@ class EditorMainWindow(MainWindow):
 
         def save(mode):
             css = self.renderer.render(self.project, mode)
-            filepath, extension = os.path.splitext(self.project.save_to_filepath)
+            filepath, extension = os.path.splitext(self.persistence.resolve_save_filepath(self.project))
             actual_filepath = f"{filepath}-{mode}{extension}"
-            print(actual_filepath)
-            with open(actual_filepath, "w") as f:
+            with open(actual_filepath, "w", encoding="utf-8") as f:
                 f.write(css)
 
         save("desktop")

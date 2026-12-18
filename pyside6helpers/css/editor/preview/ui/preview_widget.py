@@ -11,6 +11,7 @@ from PySide6.QtWidgets import (
 )
 
 from pyside6helpers import icons
+from .roles_widget import RolesWidget
 
 
 class PreviewWidget(QMainWindow):
@@ -36,6 +37,7 @@ class PreviewWidget(QMainWindow):
         main_layout.addWidget(self.tab_widget)
 
         # Widget groups in tabs
+        self.tab_widget.addTab(RolesWidget(), "Roles && States")
         self.tab_widget.addTab(self.create_buttons_group(), "Buttons")
         self.tab_widget.addTab(self.create_input_group(), "Inputs")
         self.tab_widget.addTab(self.create_containers_group(), "Containers")

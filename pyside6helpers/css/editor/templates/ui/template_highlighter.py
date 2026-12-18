@@ -28,12 +28,18 @@ PROPERTY_FORMAT = QTextCharFormat()
 PROPERTY_FORMAT.setFontItalic(True)
 PROPERTY_FORMAT.setForeground(Qt.darkGreen)
 
+QPROPERTY_RE = re.compile(r"qproperty-[\w-]+")
+QPROPERTY_FORMAT = QTextCharFormat()
+QPROPERTY_FORMAT.setFontWeight(QFont.Bold)
+QPROPERTY_FORMAT.setForeground(Qt.darkCyan)
+
 
 class TemplateHighlighter(QSyntaxHighlighter):
     RULES = {
         QCLASS_RE: QCLASS_FORMAT,
         QSUBELEMENT_RE: QSUBELEMENT_FORMAT,
         PROPERTY_RE: PROPERTY_FORMAT,
+        QPROPERTY_RE: QPROPERTY_FORMAT,
         JINJA_RE: JINJA_FORMAT,
         COMMENT_RE: COMMENT_FORMAT,
     }

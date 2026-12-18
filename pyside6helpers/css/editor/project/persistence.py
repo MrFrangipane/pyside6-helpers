@@ -23,7 +23,7 @@ class ProjectPersistence:
                 ]
             )
 
-        with open(self._project_filename, "r") as f:
+        with open(self._project_filename, "r", encoding="utf-8") as f:
             data = json.load(f)
 
         variables = []
@@ -46,6 +46,12 @@ class ProjectPersistence:
             save_to_filepath=data.get('save_to_filepath', "")
         )
 
+    def resolve_save_filepath(self, project: Project) -> str:
+        """``save_to_filepath`` may be relative to the project file (keeps projects portable)"""
+        if os.path.isabs(project.save_to_filepath):
+            return project.save_to_filepath
+        return os.path.join(os.path.dirname(self._project_filename), project.save_to_filepath)
+
     def save_project(self, project: Project) -> None:
         data = {
             'version': 1,
@@ -59,5 +65,6 @@ class ProjectPersistence:
             ],
             'save_to_filepath': project.save_to_filepath
         }
-        with open(self._project_filename, "w") as f:
+        with open(self._project_filename, "w", encoding="utf-8") as f:
             json.dump(data, f, indent=2)
+            f.write("\n")
