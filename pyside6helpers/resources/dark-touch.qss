@@ -3,7 +3,7 @@
 * {
   font: 12pt;
   color: rgb(252, 252, 252);
-  background-color: rgb(70, 70, 70);
+  background-color: red;
   border-radius: 4px;
   outline: none;
   padding: 10px;
@@ -227,10 +227,6 @@ QAbstractItemView::item:selected
 QAbstractItemView::item:focus
 {
     padding-bottom: -1px;
-}
-
-QWidget > QListView {
-    background: transparent;
 }
 
 QListView::item:focus
