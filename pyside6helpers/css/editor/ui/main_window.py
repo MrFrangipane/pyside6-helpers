@@ -2,10 +2,11 @@ import os
 
 from PySide6.QtWidgets import (
     QWidget, QVBoxLayout, QHBoxLayout,
-    QSplitter, QLabel, QPushButton, QButtonGroup, QRadioButton, QApplication
+    QSplitter, QLabel, QPushButton, QButtonGroup, QRadioButton, QApplication, QMessageBox
 )
 from PySide6.QtCore import Qt
 from pyside6helpers.main_window import MainWindow
+from pyside6helpers.css import make_palette
 
 from ..project.persistence import ProjectPersistence
 from ..project.css_renderer import CSSRenderer
@@ -28,6 +29,7 @@ class EditorMainWindow(MainWindow):
         self.renderer = CSSRenderer()
         self.project = self.persistence.load()
         
+        self._default_palette = QApplication.palette()
         self._setup_ui()
         self._load_project_into_ui()
         self._update_preview()
@@ -112,12 +114,16 @@ class EditorMainWindow(MainWindow):
         self.templates_widget.set_sections(self.project.templates)
         self.statusBar().showMessage("Project loaded", 2000)
 
+    def _apply(self, widget, mode):
+        """Stylesheet + palette, like pyside6helpers.css.load_theme() does for apps"""
+        widget.setPalette(make_palette(self.renderer.tokens(self.project, mode), self._default_palette))
+        widget.setStyleSheet(self.renderer.render(self.project, mode))
+
     def _on_apply_to_editor(self):
-        mode = self.mode_group.checkedButton().text().lower()
-        css = self.renderer.render(self.project, mode)
-        self.setStyleSheet(css)
+        self._apply(self, self.mode_group.checkedButton().text().lower())
 
     def _on_clear_editor(self):
+        self.setPalette(self._default_palette)
         self.setStyleSheet("")
 
     def _on_data_changed(self):
@@ -132,12 +138,20 @@ class EditorMainWindow(MainWindow):
         self._update_preview()
 
     def _update_preview(self):
-        mode = self.mode_group.checkedButton().text().lower()
-        css = self.renderer.render(self.project, mode)
-        self.preview_widget.setStyleSheet(css)
+        self._apply(self.preview_widget, self.mode_group.checkedButton().text().lower())
 
     def _on_save_project(self):
         self._on_data_changed()
+        if self.persistence.changed_on_disk():
+            answer = QMessageBox.question(
+                self, "Project changed on disk",
+                f"'{self.project_name}' was modified outside of this editor since it was loaded.\n\n"
+                "Overwrite it with the editor's version?",
+                QMessageBox.Yes | QMessageBox.No, QMessageBox.No
+            )
+            if answer != QMessageBox.Yes:
+                self.statusBar().showMessage("Project NOT saved (changed on disk)", 5000)
+                return
         self.persistence.save_project(self.project)
         self.statusBar().showMessage("Project saved", 2000)
 

@@ -342,6 +342,12 @@ QTabBar::tab:bottom:selected {
   border-top: 2px solid rgb(56, 157, 201);
 }
 
+/* Scroll Area: its background applies to the viewport, the content widget auto-fills with the palette */
+QScrollArea,
+QScrollArea > #qt_scrollarea_viewport > QWidget {
+  background-color: transparent;
+}
+
 /* Group Box */
 QGroupBox {
   margin-top: 8px;

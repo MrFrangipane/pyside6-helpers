@@ -11,8 +11,17 @@ class ProjectPersistence:
         resource_path = resources.files("pyside6helpers.resources").joinpath(f"{project_name}.csseditor2.json")
         with resources.as_file(resource_path) as p:
             self._project_filename = p
+        self._loaded_mtime = None
+
+    def _mtime(self):
+        return os.path.getmtime(self._project_filename) if os.path.exists(self._project_filename) else None
+
+    def changed_on_disk(self) -> bool:
+        """True if the project file was modified by something else since it was loaded / saved"""
+        return self._mtime() != self._loaded_mtime
 
     def load(self) -> Project:
+        self._loaded_mtime = self._mtime()
         if not os.path.exists(self._project_filename):
             return Project(
                 self.project_name,
@@ -68,3 +77,4 @@ class ProjectPersistence:
         with open(self._project_filename, "w", encoding="utf-8") as f:
             json.dump(data, f, indent=2)
             f.write("\n")
+        self._loaded_mtime = self._mtime()
