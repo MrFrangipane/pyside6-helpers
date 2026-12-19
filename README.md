@@ -68,7 +68,11 @@ See `examples/theme_demo.py` (`--screenshot out.png` to render it)
 
 ## Icons
 
-Icons made by [Freepik](https://www.freepik.com/) and found on [Flat Icon](https://www.flaticon.com)
+Icons made by [Freepik](https://www.freepik.com/) and found on [Flat Icon](https://www.flaticon.com),
+except `plug` and `metronome` (SVG), which are original drawings for this project (see `draw_svg_icons.py`)
+
+Icons are single colour and tinted at runtime (alpha preserved). SVG icons are rendered at the requested size,
+use `icons.pixmap(name, size, color, device_pixel_ratio)` to get a sharp pixmap
 
 See [icons.md](icons.md) for usage and reference
 
